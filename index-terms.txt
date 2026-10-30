@@ -165,6 +165,8 @@ shortest path  =>  shortest path
 round trip  =>  round trip
 words from the chain  =>  -
 faster conjugacy classes  =>  -
+sylow subgroups  =>  Sylow subgroup
+sylow $p$-subgroups  =>  Sylow subgroup
 
 ## Part 2
 
@@ -524,6 +526,9 @@ partitions  =>  partitions
 standardYTs  =>  standardYTs
 wordOfElement  =>  wordOfElement
 conjClasses2  =>  conjClasses2
+sylowWielandt  =>  sylowWielandt
+sylowSubgroup  =>  sylowSubgroup
+check_sylow  =>  -
 # Part 2
 coxeterGraph  =>  coxeterGraph
 cartanMat  =>  cartanMat
