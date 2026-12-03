@@ -297,6 +297,8 @@ cells  =>  cell (Kazhdan–Lusztig)
 
 ## Part 4
 
+orbit loops and union-find  =>  orbit algorithm!and Union-Find
+what is new  =>  -
 sparse  =>  -
 last  =>  -
 parametric  =>  parametric type (Julia)
