@@ -92,7 +92,7 @@ DETAILS = re.compile(r'<details>\s*<summary>(.*?)</summary>\s*', re.DOTALL)
 IMAGE_LINE = re.compile(r'(?m)^(!\[[^\]]*\]\([^)]*\))\n(?=!\[)')
 LINKED_IMAGE = re.compile(r'(?m)^\[!\[([^\]]*)\]\(([^)]*)\)\]\(([^)]*)\)[ \t]*$')
 BOLD = re.compile(r'\*\*([^*\n]{2,60})\*\*')
-LABEL = re.compile(r'(Exercise|Theorem|Definition|Lemma|Proof|Remarks?|Input|Output|Note|Why|Part \d|\d)')
+LABEL = re.compile(r'(Exercise|Theorem|Definition|Lemma|Proof|Remarks?|Input|Output|Note|Why|Part \d|\d+\.?(?:\s|$))')
 HEADING = re.compile(r'(?m)^#{2,3}\s+(.*\S)\s*$')
 FUNCTION = re.compile(r'(?m)^(?:function\s+([A-Za-z_][\w!]*)\s*\(|([A-Za-z_][\w!]*)\([^\n]*\)\s*=(?!=))')
 
