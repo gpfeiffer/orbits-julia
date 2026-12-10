@@ -170,6 +170,11 @@ sylow subgroups  =>  Sylow subgroup
 sylow $p$-subgroups  =>  Sylow subgroup
 homomorphisms without words  =>  homomorphism!without words
 diagonal  =>  diagonal group
+cycles by dfs  =>  cycle (of a permutation)!by DFS
+tropical semiring  =>  semiring!tropical
+distance matrix  =>  distance matrix
+boolean semiring  =>  semiring!Boolean
+distances by matrix multiplication  =>  shortest distance!by matrix multiplication
 
 ## Part 2
 
@@ -571,6 +576,11 @@ diagonal  =>  diagonal
 preimage  =>  preimage
 kernel  =>  kernel
 check_diagonal  =>  -
+cycles_dfs  =>  cycles_dfs
+check_cycles  =>  -
+distance_matrix  =>  distance_matrix
+check_distances  =>  -
+tropical_matrix  =>  tropical_matrix
 # Part 2
 coxeterGraph  =>  coxeterGraph
 cartanMat  =>  cartanMat
