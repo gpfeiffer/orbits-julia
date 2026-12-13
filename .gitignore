@@ -2,3 +2,4 @@ pdf/
 _build
 exports/
 _book_build/
+__pycache__/
