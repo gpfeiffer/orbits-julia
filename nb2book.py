@@ -12,7 +12,8 @@ For each chapter notebook:
      (LaTeX numbers the chapters itself).
   3. Move the exercise solutions -- code cells tagged hide-cell and the
      <details> proof blocks -- into an appendix, under their exercise
-     numbers, leaving a page reference behind.
+     numbers, leaving a page reference behind, and each solution a page
+     reference back to its exercise.
   4. Index the running text and the exercises (not the preface or the
      solutions): the bold terms and the section headings listed in
      index-terms.txt, the exercise titles, and the functions defined in the
@@ -133,6 +134,10 @@ def split_solutions(nb):
             m = EXERCISE.match(cell.source)
             if m:
                 exercise = m.group(1)
+                # an anchor at the exercise, for the link back from its solution
+                kept.append(nbformat.v4.new_raw_cell(
+                    f'\\phantomsection\\label{{ex:{exercise}}}',
+                    metadata={'raw_mimetype': 'text/latex'}))
         if not is_solution(cell):
             kept.append(cell)
             continue
@@ -262,7 +267,8 @@ def solutions_notebook(chapters, metadata):
         cells.append(nbformat.v4.new_markdown_cell(f'## {title}'))
         for exercise, sol_cells in solutions:
             cells.append(nbformat.v4.new_markdown_cell(
-                f'### Exercise {exercise}\n\n\\label{{sol:{exercise}}}'))
+                f'### Exercise {exercise}\n\n\\label{{sol:{exercise}}} '
+                f'*Exercise: page \\pageref{{ex:{exercise}}}.*'))
             cells.extend(sol_cells)
     nb = nbformat.v4.new_notebook(cells=cells)
     nb.metadata = deepcopy(metadata)
@@ -330,8 +336,8 @@ def main():
                                   r'\adjustimage{max size={' + f'{width:.2f}' + r'\linewidth}{0.9\paperheight}}{' + unique + '}')
         # pandoc labels each heading after its text, so "Setup" or "Exercises"
         # would be defined once per chapter: prefix them with the notebook name.
-        # (Only the sol: labels are referred to across notebooks.)
-        tex = re.sub(r'\\(?:label|ref)\{(?!sol:)|\\hyperref\[(?!sol:)',
+        # (Only the sol: and ex: labels are referred to across notebooks.)
+        tex = re.sub(r'\\(?:label|ref)\{(?!sol:|ex:)|\\hyperref\[(?!sol:|ex:)',
                      lambda m: m.group(0) + name + ':', tex)
         return tex
 
