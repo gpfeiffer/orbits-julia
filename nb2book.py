@@ -302,11 +302,11 @@ def graph_width(png):
     for a few nodes, growing with the square root of the number of nodes, up
     to 0.9 (nbconvert's default for every figure).  The nodes are the
     turquoise discs that GraphPlot draws; count them.  A d3 graph's picture
-    carries its count, from svg_to_png."""
+    (marked by its count, from svg_to_png) is drawn at a fixed scale: keep
+    it, with 600 pixels of the SVG, 600 * 150/96 of the PNG, at 0.9."""
     image = Image.open(io.BytesIO(png))
     if 'nodes' in image.info:
-        nodes = int(image.info['nodes'])
-        return None if nodes == 0 else min(0.9, 0.25 + 0.05 * nodes ** 0.5)
+        return min(0.9, 0.9 * image.width / (600 * 150 / 96))
     a = np.asarray(image.convert('RGB')).astype(int)
     turquoise = (abs(a[..., 0] - 64) < 40) & (abs(a[..., 1] - 224) < 40) & (abs(a[..., 2] - 208) < 40)
     labels, n = ndimage.label(turquoise)
