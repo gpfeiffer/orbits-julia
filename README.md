@@ -43,6 +43,7 @@ It needs, besides Julia as above:
 * Python 3 with `nbconvert` and `nbformat`, and `numpy`, `Pillow` and `scipy`
   (to size the graph plots),
 * `pandoc` (3.x),
+* ImageMagick (`convert`, with SVG support), for the pictures of d3 graphs,
 * `xelatex`, with the LaTeX packages `tcolorbox` and `adjustbox`,
 * the font DejaVu Sans Mono (or Liberation Mono, or Noto Sans Mono), for the
   Unicode symbols in the Julia code.

@@ -37,13 +37,13 @@ Then:
 Usage:  python3 nb2book.py
 """
 
-import io, os, re, shutil, subprocess
+import base64, io, os, re, shutil, subprocess
 from copy import deepcopy
 from pathlib import Path
 
 import nbformat
 import numpy as np
-from PIL import Image
+from PIL import Image, PngImagePlugin
 from scipy import ndimage
 from nbconvert.exporters import LatexExporter
 from nbconvert.filters import pandoc as _pandoc_mod
@@ -244,6 +244,9 @@ def fix_outputs(nb):
 
     - Drop SVG where a PNG exists: nbconvert prefers SVG for LaTeX, but
       converting it needs inkscape.  The graph plots come with both.
+    - Turn an SVG without a PNG into one, by ImageMagick: the pictures of
+      OrbitAl's d3 graphs (a D3Graph shows a page in the notebook, and an
+      SVG for LaTeX).
     - Julia elides long matrices with a vertical ellipsis, which the
       monospace font lacks: use a colon.
     """
@@ -252,10 +255,29 @@ def fix_outputs(nb):
             data = out.get('data', {})
             if 'image/png' in data:
                 data.pop('image/svg+xml', None)
+            elif 'image/svg+xml' in data:
+                data['image/png'] = svg_to_png(data.pop('image/svg+xml'))
             if 'text/plain' in data:
                 data['text/plain'] = data['text/plain'].replace('⋮', ':')
             if 'text' in out:
                 out['text'] = out['text'].replace('⋮', ':')
+
+
+def svg_to_png(svg):
+    """A PNG of an SVG picture, base64 encoded, trimmed to the drawing with a
+    white border.  The nodes of a d3 graph (circles of class "node") are
+    counted into the PNG's metadata, for graph_width."""
+    if isinstance(svg, list):
+        svg = ''.join(svg)
+    png = subprocess.run(['convert', '-density', '150', 'svg:-', '-trim',
+                          '+repage', '-bordercolor', 'white', '-border', '20',
+                          'png:-'], input=svg.encode(), capture_output=True,
+                         check=True).stdout
+    info = PngImagePlugin.PngInfo()
+    info.add_text('nodes', str(svg.count('class="node"')))
+    out = io.BytesIO()
+    Image.open(io.BytesIO(png)).save(out, 'PNG', pnginfo=info)
+    return base64.b64encode(out.getvalue()).decode()
 
 
 def solutions_notebook(chapters, metadata):
@@ -279,8 +301,13 @@ def graph_width(png):
     """The width of a graph plot, as a fraction of the line width: about 1/3
     for a few nodes, growing with the square root of the number of nodes, up
     to 0.9 (nbconvert's default for every figure).  The nodes are the
-    turquoise discs that GraphPlot draws; count them."""
-    a = np.asarray(Image.open(io.BytesIO(png)).convert('RGB')).astype(int)
+    turquoise discs that GraphPlot draws; count them.  A d3 graph's picture
+    carries its count, from svg_to_png."""
+    image = Image.open(io.BytesIO(png))
+    if 'nodes' in image.info:
+        nodes = int(image.info['nodes'])
+        return None if nodes == 0 else min(0.9, 0.25 + 0.05 * nodes ** 0.5)
+    a = np.asarray(image.convert('RGB')).astype(int)
     turquoise = (abs(a[..., 0] - 64) < 40) & (abs(a[..., 1] - 224) < 40) & (abs(a[..., 2] - 208) < 40)
     labels, n = ndimage.label(turquoise)
     nodes = int((ndimage.sum(turquoise, labels, range(1, n + 1)) >= 4).sum())
