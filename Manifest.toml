@@ -142,11 +142,11 @@ version = "3.5.10+0"
 
 [[deps.OrbitAl]]
 deps = ["Random"]
-git-tree-sha1 = "89ee095ee4f94d95b44d3ad6f2efd5aae2a7d468"
+git-tree-sha1 = "139d3680d0c0c5ae6dd39e79c0ee9164aee2e156"
 repo-rev = "main"
 repo-url = "https://github.com/gpfeiffer/OrbitAl.jl"
 uuid = "b53d2297-9141-4d9f-81f1-04787862c2db"
-version = "0.3.6"
+version = "0.4.0"
 
     [deps.OrbitAl.extensions]
     OrbitAlGraphPlotExt = ["GraphPlot", "Graphs"]
