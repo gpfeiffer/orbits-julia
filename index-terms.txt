@@ -175,6 +175,9 @@ tropical semiring  =>  semiring!tropical
 distance matrix  =>  distance matrix
 boolean semiring  =>  semiring!Boolean
 distances by matrix multiplication  =>  shortest distance!by matrix multiplication
+fisher-yates  =>  Fisher–Yates shuffle
+fisher-yates shuffle  =>  Fisher–Yates shuffle
+knuth shuffle  =>  Fisher–Yates shuffle
 
 ## Part 2
 
@@ -307,6 +310,10 @@ block system  =>  block (of imprimitivity)!block system
 primitive  =>  primitive group
 atkinson's algorithm  =>  Atkinson's algorithm
 cells  =>  cell (Kazhdan–Lusztig)
+random graphs  =>  random graph
+random graph process  =>  random graph
+product replacement  =>  product replacement
+moves  =>  -
 
 ## Part 4
 
@@ -377,6 +384,7 @@ monoid algebra  =>  monoid algebra
 0-hecke monoid  =>  0-Hecke monoid
 hook length formula  =>  hook length formula
 hook lengths  =>  hook length formula
+matrix inversion  =>  matrix inversion
 
 ## Part 5
 
@@ -547,6 +555,7 @@ orbit_with_words  =>  orbit_with_words
 class  =>  class
 hash  =>  -
 isless  =>  -
+show  =>  -
 orbitx  =>  orbitx
 onClasses  =>  onClasses
 conjClasses  =>  conjClasses
@@ -687,6 +696,10 @@ check_knuth  =>  -
 minimal_blocks  =>  minimal_blocks
 is_primitive  =>  is_primitive
 check_blocks  =>  -
+random_graph  =>  random_graph
+check_random_graph  =>  -
+generating_classes  =>  generating_classes
+check_generating_classes  =>  -
 swap  =>  -
 reading  =>  -
 # Part 4
@@ -733,6 +746,8 @@ leftmat  =>  -
 at_q1  =>  -
 spechtDimension  =>  spechtDimension
 check_specht  =>  -
+inverse  =>  inverse
+check_inverse  =>  -
 # Part 5
 extend!  =>  extend!
 Link  =>  Link
