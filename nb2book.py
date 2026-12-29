@@ -135,8 +135,9 @@ def split_solutions(nb):
             if m:
                 exercise = m.group(1)
                 # an anchor at the exercise, for the link back from its solution
+                # (nbconvert puts no blank line before a raw cell, hence the \par)
                 kept.append(nbformat.v4.new_raw_cell(
-                    f'\\phantomsection\\label{{ex:{exercise}}}',
+                    f'\\par\\leavevmode\\phantomsection\\label{{ex:{exercise}}}%',
                     metadata={'raw_mimetype': 'text/latex'}))
         if not is_solution(cell):
             kept.append(cell)
