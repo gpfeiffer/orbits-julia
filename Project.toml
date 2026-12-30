@@ -4,5 +4,5 @@ version = "1.3.0"
 IJulia = "7073ff75-c697-5162-941a-fcdaad2a7d2a"
 OrbitAl = "b53d2297-9141-4d9f-81f1-04787862c2db"
 
-[sources]
-OrbitAl = {rev = "main", url = "https://github.com/gpfeiffer/OrbitAl.jl"}
+[compat]
+OrbitAl = "0.4"

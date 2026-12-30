@@ -2,7 +2,7 @@
 
 julia_version = "1.13.6"
 manifest_format = "2.1"
-project_hash = "18b26b1dbf1cc615c2c8c26bb4f9746c51e03b5b"
+project_hash = "1e3c3e6ac1fcd616eceba98100e74385c3e89070"
 
 [[deps.ArgTools]]
 uuid = "0dad84c5-d112-42e6-8d28-ef12dabb789f"
@@ -142,11 +142,10 @@ version = "3.5.1001+0"
 
 [[deps.OrbitAl]]
 deps = ["Random"]
-git-tree-sha1 = "0befde44642d383799eb20d9c18cb7b374620c34"
-repo-rev = "main"
-repo-url = "https://github.com/gpfeiffer/OrbitAl.jl"
+git-tree-sha1 = "dd0552fd31ef9e8008c4ecac0f339fea7b845693"
+registries = "General"
 uuid = "b53d2297-9141-4d9f-81f1-04787862c2db"
-version = "0.4.1"
+version = "0.4.2"
 
     [deps.OrbitAl.extensions]
     OrbitAlGraphPlotExt = ["GraphPlot", "Graphs"]
